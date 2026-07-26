@@ -5,21 +5,20 @@ import { useQuestStore } from '@/stores/questStore'
 export default function Stats() {
   const lang = useUiStore((s) => s.lang)
   const allCards = useSrsStore((s) => s.cards)
-  const quest = useQuestStore()
+  const days = useQuestStore((s) => s.days)
+  const streak = useQuestStore((s) => s.streak)
 
   // 計算統計數據
-  const langCards = allCards.filter((c) => {
-    const itemId = c.item_id
-    return lang === 'en' ? itemId.startsWith('toeic:') : itemId.startsWith('n4-')
+  const langCards = Object.values(allCards).filter((c) => {
+    const deckType = c.deck
+    return lang === 'en' ? deckType === 'toeic-vocab' : deckType.startsWith('n4-')
   })
 
   const totalReviewed = langCards.filter((c) => c.review_count > 0).length
   const newCards = langCards.filter((c) => c.review_count === 0).length
   const masteredCards = langCards.filter((c) => c.state === 'review').length
 
-  const allQuests = Object.values(quest.history)
-  const completedDays = allQuests.filter((d) => d.done).length
-  const streak = quest.streak || 0
+  const completedDays = Object.values(days).filter((d) => d.completedAt !== undefined).length
 
   return (
     <div className="space-y-4">
