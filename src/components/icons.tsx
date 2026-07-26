@@ -100,3 +100,12 @@ export function IconCheckCircle({ done, ...props }: IconProps & { done?: boolean
     </svg>
   )
 }
+
+/** 向下箭頭：折疊展開用 */
+export function IconChevronDown(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  )
+}

@@ -76,6 +76,10 @@ export const t = {
     retest: '重測錯題',
     retestCount: '重測 {n} 題錯題',
     retestEmpty: '目前沒有待訂正的錯題',
+    hint: '💡 深入學習',
+    explanation: '詳解',
+    meaning: '釋義',
+    similar: '相似詞對比',
   },
   mistakes: {
     title: '錯題本',

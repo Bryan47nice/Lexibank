@@ -2,11 +2,26 @@ import type { SeedItem, DeckId, Lang } from '@/types'
 import toeicVocab from './toeic-vocab.json'
 import n4Vocab from './n4-vocab.json'
 import n4Grammar from './n4-grammar.json'
+import similarGrammar from './similar-grammar.json'
+import { TOEIC_EXPLANATIONS, N4_GRAMMAR_EXPLANATIONS } from './explanations'
+
+function enrichWithExplanations<T extends SeedItem>(items: T[]): T[] {
+  return items.map((item) => {
+    let explanation: any = {}
+    if (item.deck === 'toeic-vocab') {
+      explanation = TOEIC_EXPLANATIONS[item.id] || {}
+    } else if (item.deck === 'n4-grammar') {
+      explanation = N4_GRAMMAR_EXPLANATIONS[item.id] || {}
+    }
+    return { ...item, ...explanation } as T
+  })
+}
 
 export const SEED_ITEMS: SeedItem[] = [
-  ...(toeicVocab as SeedItem[]),
-  ...(n4Vocab as SeedItem[]),
-  ...(n4Grammar as SeedItem[]),
+  ...enrichWithExplanations(toeicVocab as SeedItem[]),
+  ...enrichWithExplanations(n4Vocab as SeedItem[]),
+  ...enrichWithExplanations(n4Grammar as SeedItem[]),
+  ...enrichWithExplanations(similarGrammar as SeedItem[]),
 ]
 
 export const SEED_BY_ID: Map<string, SeedItem> = new Map(

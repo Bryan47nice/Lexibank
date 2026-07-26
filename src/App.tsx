@@ -6,7 +6,9 @@ import { IconBook, IconCards, IconHome, IconQuiz, IconSettings } from '@/compone
 import Dashboard from '@/features/dashboard/Dashboard'
 import Flashcards from '@/features/flashcards/Flashcards'
 import Quiz from '@/features/quiz/Quiz'
+import MockExam from '@/features/mock-exam/MockExam'
 import Mistakes from '@/features/mistakes/Mistakes'
+import Stats from '@/features/stats/Stats'
 import Settings from '@/features/settings/Settings'
 
 const tabs: { to: string; label: string; Icon: ComponentType<{ className?: string }>; end?: boolean }[] = [
@@ -29,7 +31,9 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/flashcards" element={<Flashcards />} />
           <Route path="/quiz" element={<Quiz />} />
+          <Route path="/mock-exam" element={<MockExam />} />
           <Route path="/mistakes" element={<Mistakes />} />
+          <Route path="/stats" element={<Stats />} />
           <Route path="/settings" element={<Settings />} />
         </Routes>
       </main>

@@ -5,6 +5,7 @@ import { buildQuiz, type QuizMode, type QuizQuestion } from '@/lib/quiz'
 import { speak, ttsSupported } from '@/lib/tts'
 import { playCorrect, playWrong } from '@/lib/sfx'
 import { IconSpeaker } from '@/components/icons'
+import ExplanationPanel from '@/components/ExplanationPanel'
 import { useUiStore } from '@/stores/uiStore'
 import { useSrsStore } from '@/stores/srsStore'
 import { useQuestStore } from '@/stores/questStore'
@@ -323,11 +324,11 @@ export default function Quiz() {
         })}
       </div>
 
-      {/* 回饋 + 下一題 */}
+      {/* 回饋 + 詳解 + 下一題 */}
       {answered && (
-        <div className="mt-4">
+        <div className="mt-4 space-y-3">
           <p
-            className={`mb-2 text-center text-sm font-semibold ${
+            className={`text-center text-sm font-semibold ${
               chosen === current.answerIndex ? 'text-emerald-400' : 'text-red-400'
             }`}
           >
@@ -335,6 +336,11 @@ export default function Quiz() {
               ? t.quiz.correct
               : `${t.quiz.wrong}　${t.quiz.correctAnswerIs}${current.choices[current.answerIndex]}`}
           </p>
+          <ExplanationPanel
+            explanation={current.explanation}
+            similar={current.similar}
+            isCorrect={chosen === current.answerIndex}
+          />
           <button
             onClick={next}
             className={`w-full rounded-xl py-4 font-semibold text-white ${accentBg}`}

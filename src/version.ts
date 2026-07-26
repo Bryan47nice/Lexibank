@@ -2,7 +2,7 @@
  * 版號與 Changelog 的單一事實來源（Single Source of Truth）。
  * 修改版本時請遵循 .claude/rules/versioning.md 的四步驟。
  */
-export const APP_VERSION = '0.7.0'
+export const APP_VERSION = '0.8.0'
 
 export interface ChangelogEntry {
   version: string
@@ -12,6 +12,16 @@ export interface ChangelogEntry {
 
 /** 最新版本排最前面 */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '0.8.0',
+    date: '2026-07-26',
+    changes: [
+      '題目詳解上線：常見詞彙與文法附詳細釋義、同義詞對比，答題後自動展開（答錯時）',
+      '模擬考試上線：50 題完整考試體驗（計時、即時計分），為正式考試預熱',
+      '日文文法新增 5 組常見混淆對比（ている vs ている中、ばかり vs たばかり 等）',
+      '學習統計面板：KPI 總覽、卡片分布、打卡進度，追蹤學習成效',
+    ],
+  },
   {
     version: '0.7.0',
     date: '2026-07-15',

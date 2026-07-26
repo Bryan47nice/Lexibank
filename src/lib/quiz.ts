@@ -27,6 +27,10 @@ export interface QuizQuestion {
   choices: string[]
   choicesAreJa: boolean
   answerIndex: number
+  /** 詳解（答題後顯示） */
+  explanation?: string
+  /** 同義詞對比 */
+  similar?: Array<{ word: string; meaning: string; difference: string }>
 }
 
 export interface BuildQuizOptions {
@@ -168,6 +172,8 @@ function makeToMeaning(target: SeedItem, deckArr: SeedItem[], lang: Lang): QuizQ
     choices,
     choicesAreJa: false,
     answerIndex: choices.indexOf(target.meaning),
+    explanation: (target as any).explanation,
+    similar: (target as any).similar,
   }
 }
 
@@ -188,6 +194,8 @@ function makeToWord(target: SeedItem, deckArr: SeedItem[], lang: Lang): QuizQues
     choices,
     choicesAreJa: lang === 'ja',
     answerIndex: choices.indexOf(target.front),
+    explanation: (target as any).explanation,
+    similar: (target as any).similar,
   }
 }
 
@@ -213,6 +221,8 @@ function makeClozeQ(target: SeedItem, deckArr: SeedItem[]): QuizQuestion | null 
     choices,
     choicesAreJa: false,
     answerIndex: choices.indexOf(target.front),
+    explanation: (target as any).explanation,
+    similar: (target as any).similar,
   }
 }
 
@@ -241,7 +251,14 @@ function makeListenQ(
     ).map((i) => i.meaning)
     if (distractors.length < 3) return null
     const choices = shuffle([target.meaning, ...distractors])
-    return { ...base, choices, choicesAreJa: false, answerIndex: choices.indexOf(target.meaning) }
+    return {
+      ...base,
+      choices,
+      choicesAreJa: false,
+      answerIndex: choices.indexOf(target.meaning),
+      explanation: (target as any).explanation,
+      similar: (target as any).similar,
+    }
   }
 
   const distractors = pick(
@@ -250,5 +267,12 @@ function makeListenQ(
   ).map((i) => i.front)
   if (distractors.length < 3) return null
   const choices = shuffle([target.front, ...distractors])
-  return { ...base, choices, choicesAreJa: lang === 'ja', answerIndex: choices.indexOf(target.front) }
+  return {
+    ...base,
+    choices,
+    choicesAreJa: lang === 'ja',
+    answerIndex: choices.indexOf(target.front),
+    explanation: (target as any).explanation,
+    similar: (target as any).similar,
+  }
 }
