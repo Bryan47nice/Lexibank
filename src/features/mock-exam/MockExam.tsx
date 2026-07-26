@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { t } from '@/i18n/zh-TW'
 import { buildQuiz, type QuizQuestion } from '@/lib/quiz'
 import { speak, ttsSupported } from '@/lib/tts'
 import { playCorrect, playWrong } from '@/lib/sfx'

@@ -5,6 +5,10 @@ import { useQuestStore } from '@/stores/questStore'
 export default function Stats() {
   const lang = useUiStore((s) => s.lang)
   const allCards = useSrsStore((s) => s.cards)
+  const dueCount = useSrsStore((s) => s.dueCount)
+  const newAvailableCount = useSrsStore((s) => s.newAvailableCount)
+  const settings = useUiStore((s) => s.settings)
+  const jaFilter = useUiStore((s) => s.jaFilter)
   const days = useQuestStore((s) => s.days)
   const streak = useQuestStore((s) => s.streak)
 
@@ -14,9 +18,10 @@ export default function Stats() {
     return lang === 'en' ? deckType === 'toeic-vocab' : deckType.startsWith('n4-')
   })
 
-  const totalReviewed = langCards.filter((c) => c.review_count > 0).length
-  const newCards = langCards.filter((c) => c.review_count === 0).length
-  const masteredCards = langCards.filter((c) => c.state === 'review').length
+  const filter = lang === 'ja' ? jaFilter : undefined
+  const dueNow = dueCount(lang, filter)
+  const availableNew = newAvailableCount(lang, settings.newCardsPerDay, filter)
+  const masteredCards = Math.max(0, langCards.length - dueNow - availableNew)
 
   const completedDays = Object.values(days).filter((d) => d.completedAt !== undefined).length
 
@@ -31,16 +36,16 @@ export default function Stats() {
       {/* 關鍵指標卡片 */}
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-slate-800 p-4">
-          <div className="text-2xl font-bold text-sky-400">{totalReviewed}</div>
-          <div className="text-xs text-slate-400">已複習項目</div>
+          <div className="text-2xl font-bold text-sky-400">{langCards.length}</div>
+          <div className="text-xs text-slate-400">已引入項目</div>
         </div>
         <div className="rounded-2xl bg-slate-800 p-4">
-          <div className="text-2xl font-bold text-rose-400">{newCards}</div>
-          <div className="text-xs text-slate-400">待學新卡</div>
+          <div className="text-2xl font-bold text-rose-400">{availableNew}</div>
+          <div className="text-xs text-slate-400">可學新卡</div>
         </div>
         <div className="rounded-2xl bg-slate-800 p-4">
-          <div className="text-2xl font-bold text-emerald-400">{masteredCards}</div>
-          <div className="text-xs text-slate-400">已掌握</div>
+          <div className="text-2xl font-bold text-emerald-400">{dueNow}</div>
+          <div className="text-xs text-slate-400">待複習卡片</div>
         </div>
         <div className="rounded-2xl bg-slate-800 p-4">
           <div className="text-2xl font-bold text-amber-400">🔥 {streak}</div>
@@ -69,31 +74,31 @@ export default function Stats() {
         <h2 className="mb-3 font-semibold">卡片分布</h2>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-slate-400">新卡片</span>
+            <span className="text-sm text-slate-400">可學新卡</span>
             <div className="flex items-center gap-2">
               <div className="h-2 w-32 rounded-full bg-slate-700">
                 <div
                   className="h-full rounded-full bg-slate-400"
                   style={{
-                    width: `${langCards.length > 0 ? (newCards / langCards.length) * 100 : 0}%`,
+                    width: `${langCards.length > 0 ? (availableNew / langCards.length) * 100 : 0}%`,
                   }}
                 />
               </div>
-              <span className="w-8 text-right text-xs font-semibold">{newCards}</span>
+              <span className="w-8 text-right text-xs font-semibold">{availableNew}</span>
             </div>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-sm text-slate-400">複習中</span>
+            <span className="text-sm text-slate-400">待複習卡</span>
             <div className="flex items-center gap-2">
               <div className="h-2 w-32 rounded-full bg-slate-700">
                 <div
                   className="h-full rounded-full bg-sky-500"
                   style={{
-                    width: `${langCards.length > 0 ? ((totalReviewed - masteredCards) / langCards.length) * 100 : 0}%`,
+                    width: `${langCards.length > 0 ? (dueNow / langCards.length) * 100 : 0}%`,
                   }}
                 />
               </div>
-              <span className="w-8 text-right text-xs font-semibold">{totalReviewed - masteredCards}</span>
+              <span className="w-8 text-right text-xs font-semibold">{dueNow}</span>
             </div>
           </div>
           <div className="flex items-center justify-between">
