@@ -136,6 +136,14 @@ export default function Dashboard() {
               : t.dashboard.checkInHint.replace('{n}', String(remainingTasks(today)))}
         </button>
       </section>
+
+      {/* 統計入口 */}
+      <Link
+        to="/stats"
+        className="block rounded-2xl bg-slate-800 py-3 text-center text-sm font-medium text-slate-300 active:bg-slate-700"
+      >
+        {t.dashboard.viewStats} →
+      </Link>
     </div>
   )
 }

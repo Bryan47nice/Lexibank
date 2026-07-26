@@ -27,6 +27,7 @@ export const t = {
     startReview: '開始複習',
     todayStats: '今日學習',
     reviewed: '已複習',
+    viewStats: '查看學習統計',
   },
   flashcards: {
     title: '單字卡複習',
@@ -80,6 +81,7 @@ export const t = {
     explanation: '詳解',
     meaning: '釋義',
     similar: '相似詞對比',
+    mockExam: '模擬考試（50 題計時）',
   },
   mistakes: {
     title: '錯題本',

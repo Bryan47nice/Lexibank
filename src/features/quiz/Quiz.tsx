@@ -186,6 +186,12 @@ export default function Quiz() {
             {tpl(t.quiz.retestCount, { n: retestIds.length })}
           </button>
         )}
+        <Link
+          to="/mock-exam"
+          className="mt-3 rounded-xl bg-slate-800 px-6 py-3 text-sm font-semibold text-slate-300 active:bg-slate-700"
+        >
+          {t.quiz.mockExam}
+        </Link>
       </div>
     )
   }
