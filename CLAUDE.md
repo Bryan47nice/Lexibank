@@ -12,8 +12,27 @@
 **例外**（仍要先問）：
 - 方向本身還不確定，或有多種做法要選
 - 改動有風險——動到資料結構、雲端資料（Firestore/Firebase）、認證流程
-- 任何 `git push`——push 永遠要另外詢問，不可視為這套流程的一部分
+- 任何 `git push`——push 永遠要另外詢問，不可視為這套流程的一部分（原因見下方「部署」）
 - 版號要跨 Minor/Major（新模組、破壞性變更）時，先跟使用者確認要不要現在做，不要自己升級
+
+## 部署：push 到 main = 直接上線
+
+Vercel 專案已接上 GitHub 整合（2026-08-09 設定），**push 到 `main` 會自動觸發 production 部署**，約 1 分鐘後使用者就會拿到新版。因此：
+
+- push 前先跑 `npm run build`（`tsc -b` + vite build），確認 production build 過得了
+- push 後如果是使用者看得到的改動，開 https://dualpass.vercel.app 確認新版真的上線（設定頁最下方會顯示版號）
+- 驗證線上版本時注意 **PWA service worker 會快取舊 bundle**，可能看到舊版號；先清 SW 與 cache 再重新載入
+- 不要再用 `vercel --prod` 手動部署——那會上傳本機工作目錄的內容，可能與 repo 不一致
+
+正式站與相關網址：
+
+| 網址 | 用途 |
+| --- | --- |
+| `dualpass.vercel.app` | 正式站，指向最新 production 部署 |
+| `dualpass-git-main-bryan47nices-projects.vercel.app` | 固定追蹤 `main` 分支 |
+| `dualpass-bryan.firebaseapp.com` | Firebase auth 網域，**不是**前端網址（見 `vercel.json` rewrite） |
+
+開 PR 時 Vercel 會自動產生 preview 部署，適合在合併前用手機實機確認 UI。
 
 ## 其他規範
 
