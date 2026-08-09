@@ -95,6 +95,10 @@ export const t = {
     count: '共 {n} 題',
     goQuiz: '去刷題',
     retest: '重測錯題',
+    retestEn: '重測英文錯題',
+    retestJa: '重測日文錯題',
+    tabAll: '全部',
+    emptyFiltered: '這個語言目前沒有錯題',
     masteryProgress: '答對 {c}/{n}',
   },
   settings: {

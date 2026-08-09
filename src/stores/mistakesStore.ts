@@ -28,7 +28,8 @@ interface MistakesState {
   /** 複習評 again 時：重置既有未訂正紀錄的連對計數（不建立新紀錄） */
   resetStreakIfPresent: (itemId: string) => void
   remove: (itemId: string) => void
-  clearResolved: () => void
+  /** 清除已訂正紀錄；傳入 lang 時只清該語言 */
+  clearResolved: (lang?: Lang) => void
   list: () => MistakeEntry[]
 }
 
@@ -88,10 +89,12 @@ export const useMistakesStore = create<MistakesState>()(
           return { entries: next }
         }),
 
-      clearResolved: () =>
+      clearResolved: (lang) =>
         set((s) => ({
           entries: Object.fromEntries(
-            Object.entries(s.entries).filter(([, e]) => !e.resolved),
+            Object.entries(s.entries).filter(
+              ([, e]) => !e.resolved || (lang !== undefined && e.lang !== lang),
+            ),
           ),
         })),
 
