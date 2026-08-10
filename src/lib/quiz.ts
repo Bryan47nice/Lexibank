@@ -25,6 +25,8 @@ export interface QuizQuestion {
   clozeTrans?: string
   /** 四個選項 */
   choices: string[]
+  /** 各選項的假名讀音；讀音與字面相同（純假名詞）或非日文選項時為 undefined */
+  choiceReadings?: (string | undefined)[]
   choicesAreJa: boolean
   answerIndex: number
   /** 詳解（答題後顯示） */
@@ -61,6 +63,33 @@ function weightedPick<T>(items: { value: T; weight: number }[]): T {
     if (r < 0) return it.value
   }
   return items[items.length - 1].value
+}
+
+/** 純假名詞（テニス、すっと）的讀音等同字面，不必重複顯示 */
+function readingOf(item: SeedItem): string | undefined {
+  return item.reading && item.reading !== item.front ? item.reading : undefined
+}
+
+/**
+ * 組出「選字」型題目的四個選項：正解 + 同牌組 3 個誘答，洗牌後保留各自的讀音。
+ * withReadings 為 true 時一併帶出假名，讓日文選項標得出讀音。
+ */
+function buildWordChoices(
+  target: SeedItem,
+  deckArr: SeedItem[],
+  withReadings: boolean,
+): { choices: string[]; choiceReadings?: (string | undefined)[]; answerIndex: number } | null {
+  const distractors = pick(
+    deckArr.filter((i) => i.id !== target.id && i.front !== target.front),
+    3,
+  )
+  if (distractors.length < 3) return null
+  const picked = shuffle([target, ...distractors])
+  return {
+    choices: picked.map((i) => i.front),
+    choiceReadings: withReadings ? picked.map(readingOf) : undefined,
+    answerIndex: picked.indexOf(target),
+  }
 }
 
 /** 該項目是否適合出克漏字（限英文、有例句、且例句裡找得到目標字） */
@@ -167,7 +196,7 @@ function makeToMeaning(target: SeedItem, deckArr: SeedItem[], lang: Lang): QuizQ
     deck: target.deck,
     mode: 'toMeaning',
     prompt: target.front,
-    promptReading: target.reading && target.reading !== target.front ? target.reading : undefined,
+    promptReading: readingOf(target),
     promptIsJa: lang === 'ja',
     choices,
     choicesAreJa: false,
@@ -179,21 +208,16 @@ function makeToMeaning(target: SeedItem, deckArr: SeedItem[], lang: Lang): QuizQ
 
 /** 題幹是中文意思，選正確的單字/文法 */
 function makeToWord(target: SeedItem, deckArr: SeedItem[], lang: Lang): QuizQuestion | null {
-  const distractors = pick(
-    deckArr.filter((i) => i.id !== target.id && i.front !== target.front),
-    3,
-  ).map((i) => i.front)
-  if (distractors.length < 3) return null
-  const choices = shuffle([target.front, ...distractors])
+  const built = buildWordChoices(target, deckArr, lang === 'ja')
+  if (!built) return null
   return {
     itemId: target.id,
     deck: target.deck,
     mode: 'toWord',
     prompt: target.meaning,
     promptIsJa: false,
-    choices,
+    ...built,
     choicesAreJa: lang === 'ja',
-    answerIndex: choices.indexOf(target.front),
     explanation: (target as any).explanation,
     similar: (target as any).similar,
   }
@@ -204,12 +228,8 @@ function makeClozeQ(target: SeedItem, deckArr: SeedItem[]): QuizQuestion | null 
   if (!target.example) return null
   const { text, found } = makeCloze(target.example, target.front)
   if (!found) return null
-  const distractors = pick(
-    deckArr.filter((i) => i.id !== target.id && i.front !== target.front),
-    3,
-  ).map((i) => i.front)
-  if (distractors.length < 3) return null
-  const choices = shuffle([target.front, ...distractors])
+  const built = buildWordChoices(target, deckArr, false) // 克漏字僅限英文
+  if (!built) return null
   return {
     itemId: target.id,
     deck: target.deck,
@@ -218,9 +238,8 @@ function makeClozeQ(target: SeedItem, deckArr: SeedItem[]): QuizQuestion | null 
     promptIsJa: false,
     audioText: target.front,
     clozeTrans: target.exampleTrans,
-    choices,
+    ...built,
     choicesAreJa: false,
-    answerIndex: choices.indexOf(target.front),
     explanation: (target as any).explanation,
     similar: (target as any).similar,
   }
@@ -238,7 +257,7 @@ function makeListenQ(
     deck: target.deck,
     mode: variant,
     prompt: target.front, // 作答後才顯示，作為提示
-    promptReading: target.reading && target.reading !== target.front ? target.reading : undefined,
+    promptReading: readingOf(target),
     promptIsJa: lang === 'ja',
     promptIsAudio: true,
     audioText: lang === 'ja' ? target.reading ?? target.front : target.front,
@@ -261,17 +280,12 @@ function makeListenQ(
     }
   }
 
-  const distractors = pick(
-    deckArr.filter((i) => i.id !== target.id && i.front !== target.front),
-    3,
-  ).map((i) => i.front)
-  if (distractors.length < 3) return null
-  const choices = shuffle([target.front, ...distractors])
+  const built = buildWordChoices(target, deckArr, lang === 'ja')
+  if (!built) return null
   return {
     ...base,
-    choices,
+    ...built,
     choicesAreJa: lang === 'ja',
-    answerIndex: choices.indexOf(target.front),
     explanation: (target as any).explanation,
     similar: (target as any).similar,
   }

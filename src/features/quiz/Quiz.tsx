@@ -6,6 +6,7 @@ import { speak, ttsSupported } from '@/lib/tts'
 import { playCorrect, playWrong } from '@/lib/sfx'
 import { IconSpeaker } from '@/components/icons'
 import ExplanationPanel from '@/components/ExplanationPanel'
+import JaFilterBar from '@/components/JaFilterBar'
 import { useUiStore } from '@/stores/uiStore'
 import { useSrsStore } from '@/stores/srsStore'
 import { useQuestStore } from '@/stores/questStore'
@@ -59,6 +60,9 @@ export default function Quiz() {
 
   const current = questions[index]
   const answered = chosen !== null
+  // 日文選項一律標假名；只有「聽發音選字」要等作答後才露，否則假名等於直接給答案
+  const showChoiceReadings =
+    !!current?.choicesAreJa && (current.mode !== 'listenWord' || answered)
 
   // 該語系未訂正的錯題
   const retestIds = useMemo(
@@ -162,9 +166,15 @@ export default function Quiz() {
     return (
       <div className="flex min-h-[70dvh] flex-col items-center justify-center text-center">
         <h1 className="mb-2 text-xl font-bold">{t.quiz.title}</h1>
-        <p className="mb-1 text-sm text-slate-400">
-          {t.quiz.scope}：{lang === 'en' ? 'TOEIC' : jaScopeLabel(jaFilter)}
-        </p>
+        {lang === 'en' ? (
+          <p className="mb-1 text-sm text-slate-400">{t.quiz.scope}：TOEIC</p>
+        ) : (
+          // 日文可直接在這裡挑範圍：綜合／單字／文法 × 等級
+          <div className="mb-4 w-full max-w-xs">
+            <p className="mb-2 text-sm text-slate-400">{t.quiz.scope}</p>
+            <JaFilterBar className="" />
+          </div>
+        )}
         <p className="mb-6 max-w-xs text-sm text-slate-400">
           {tpl(t.quiz.startHint, { n: QUIZ_SIZE })}
         </p>
@@ -316,6 +326,7 @@ export default function Quiz() {
             else if (isChosen) cls = 'bg-red-600/90 text-white'
             else cls = 'bg-slate-800 opacity-50'
           }
+          const reading = showChoiceReadings ? current.choiceReadings?.[i] : undefined
           return (
             <button
               key={i}
@@ -325,6 +336,16 @@ export default function Quiz() {
               className={`w-full rounded-xl px-4 py-4 text-left text-base font-medium transition-colors ${cls}`}
             >
               {c}
+              {reading && (
+                <span
+                  lang="ja"
+                  className={`mt-0.5 block text-xs font-normal ${
+                    answered && (isAnswer || isChosen) ? 'text-white/75' : 'text-slate-400'
+                  }`}
+                >
+                  {reading}
+                </span>
+              )}
             </button>
           )
         })}
@@ -340,7 +361,11 @@ export default function Quiz() {
           >
             {chosen === current.answerIndex
               ? t.quiz.correct
-              : `${t.quiz.wrong}　${t.quiz.correctAnswerIs}${current.choices[current.answerIndex]}`}
+              : `${t.quiz.wrong}　${t.quiz.correctAnswerIs}${current.choices[current.answerIndex]}${
+                  current.choiceReadings?.[current.answerIndex]
+                    ? `（${current.choiceReadings[current.answerIndex]}）`
+                    : ''
+                }`}
           </p>
           <ExplanationPanel
             explanation={current.explanation}
@@ -357,10 +382,4 @@ export default function Quiz() {
       )}
     </div>
   )
-}
-
-function jaScopeLabel(f: { type: string; level: string }): string {
-  const type = f.type === 'vocab' ? t.flashcards.vocab : f.type === 'grammar' ? t.flashcards.grammar : t.flashcards.filterAll
-  const level = f.level === 'all' ? t.flashcards.filterAll : f.level
-  return `${type}・${level}`
 }

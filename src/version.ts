@@ -2,7 +2,7 @@
  * 版號與 Changelog 的單一事實來源（Single Source of Truth）。
  * 修改版本時請遵循 .claude/rules/versioning.md 的四步驟。
  */
-export const APP_VERSION = '0.8.2'
+export const APP_VERSION = '0.8.3'
 
 export interface ChangelogEntry {
   version: string
@@ -12,6 +12,15 @@ export interface ChangelogEntry {
 
 /** 最新版本排最前面 */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '0.8.3',
+    date: '2026-08-10',
+    changes: [
+      '日文刷題選項標假名：「選出對應的詞」等題型的每個日文選項都附讀音，不必猜念法（純假名詞不重複標）',
+      '聽力題的假名改成作答後才顯示，避免直接洩漏答案',
+      '刷題開始畫面可直接選範圍：綜合／單字／文法 × 全部／N5／N4，不用再回單字卡切換',
+    ],
+  },
   {
     version: '0.8.2',
     date: '2026-08-09',

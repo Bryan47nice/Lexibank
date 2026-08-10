@@ -46,6 +46,7 @@ export const t = {
     example: '例句',
     play: '發音',
     filterAll: '全部',
+    filterMixed: '綜合',
     vocab: '單字',
     grammar: '文法',
     toeic: '多益',
