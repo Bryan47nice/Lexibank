@@ -3,11 +3,17 @@ import { useUiStore } from '@/stores/uiStore'
 
 /**
  * 日文範圍篩選列：類型（綜合/單字/文法）× 等級（全部/N5/N4）。
- * 單字卡與刷題共用同一組 jaFilter，切換範圍兩邊會一起變。
+ * scope 決定改的是哪一組範圍——單字卡／統計用 'cards'，刷題／模擬考用 'quiz'，兩組互不影響。
  */
-export default function JaFilterBar({ className = 'mb-3' }: { className?: string }) {
-  const jaFilter = useUiStore((s) => s.jaFilter)
-  const setJaFilter = useUiStore((s) => s.setJaFilter)
+export default function JaFilterBar({
+  scope,
+  className = 'mb-3',
+}: {
+  scope: 'cards' | 'quiz'
+  className?: string
+}) {
+  const jaFilter = useUiStore((s) => (scope === 'quiz' ? s.jaQuizFilter : s.jaFilter))
+  const setJaFilter = useUiStore((s) => (scope === 'quiz' ? s.setJaQuizFilter : s.setJaFilter))
 
   return (
     <div className={`space-y-2 ${className}`}>

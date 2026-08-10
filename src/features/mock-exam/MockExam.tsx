@@ -14,7 +14,7 @@ type Phase = 'start' | 'playing' | 'done'
 export default function MockExam() {
   const navigate = useNavigate()
   const lang = useUiStore((s) => s.lang)
-  const jaFilter = useUiStore((s) => s.jaFilter)
+  const jaFilter = useUiStore((s) => s.jaQuizFilter) // 模擬考從刷題進入，跟著刷題的範圍走
   const soundEnabled = useUiStore((s) => s.settings.soundEnabled !== false)
 
   const [phase, setPhase] = useState<Phase>('start')

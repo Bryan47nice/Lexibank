@@ -83,7 +83,7 @@ export default function Flashcards() {
 
   return (
     <div className="flex min-h-[calc(100dvh-8rem)] flex-col">
-      {lang === 'ja' && <JaFilterBar />}
+      {lang === 'ja' && <JaFilterBar scope="cards" />}
 
       {empty || !item ? (
         <div className="flex flex-1 flex-col items-center justify-center text-center">

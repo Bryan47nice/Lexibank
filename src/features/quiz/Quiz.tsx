@@ -37,7 +37,7 @@ function captionFor(mode: QuizMode): string {
 
 export default function Quiz() {
   const lang = useUiStore((s) => s.lang)
-  const jaFilter = useUiStore((s) => s.jaFilter)
+  const jaFilter = useUiStore((s) => s.jaQuizFilter)
   const soundEnabled = useUiStore((s) => s.settings.soundEnabled !== false)
   const injectMistake = useSrsStore((s) => s.injectMistake)
   const addProgress = useQuestStore((s) => s.addProgress)
@@ -172,7 +172,7 @@ export default function Quiz() {
           // 日文可直接在這裡挑範圍：綜合／單字／文法 × 等級
           <div className="mb-4 w-full max-w-xs">
             <p className="mb-2 text-sm text-slate-400">{t.quiz.scope}</p>
-            <JaFilterBar className="" />
+            <JaFilterBar scope="quiz" className="" />
           </div>
         )}
         <p className="mb-6 max-w-xs text-sm text-slate-400">
