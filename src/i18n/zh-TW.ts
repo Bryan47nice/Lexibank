@@ -75,6 +75,8 @@ export const t = {
     reviewWrong: '看錯題本',
     empty: '這個範圍題目不足（至少要 4 個項目才能出題），換個篩選試試。',
     scope: '範圍',
+    poolSize: '這個範圍有 {n} 個項目',
+    poolShort: '這輪只會出 {n} 題',
     retest: '重測錯題',
     retestCount: '重測 {n} 題錯題',
     retestEmpty: '目前沒有待訂正的錯題',

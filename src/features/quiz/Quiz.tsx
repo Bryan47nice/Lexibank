@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { t } from '@/i18n/zh-TW'
 import { buildQuiz, type QuizMode, type QuizQuestion } from '@/lib/quiz'
+import { itemsForLang, matchesJaFilter } from '@/data'
 import { speak, ttsSupported } from '@/lib/tts'
 import { playCorrect, playWrong } from '@/lib/sfx'
 import { IconSpeaker } from '@/components/icons'
@@ -63,6 +64,12 @@ export default function Quiz() {
   // 日文選項一律標假名；只有「聽發音選字」要等作答後才露，否則假名等於直接給答案
   const showChoiceReadings =
     !!current?.choicesAreJa && (current.mode !== 'listenWord' || answered)
+
+  // 目前範圍的可出題項目數：太少時題數會自動縮水，先講清楚免得以為壞掉
+  const poolSize = useMemo(
+    () => itemsForLang(lang).filter((i) => matchesJaFilter(i.deck, i.id, filter)).length,
+    [lang, filter],
+  )
 
   // 該語系未訂正的錯題
   const retestIds = useMemo(
@@ -173,6 +180,14 @@ export default function Quiz() {
           <div className="mb-4 w-full max-w-xs">
             <p className="mb-2 text-sm text-slate-400">{t.quiz.scope}</p>
             <JaFilterBar scope="quiz" className="" />
+            <p className="mt-2 text-xs text-slate-500">
+              {tpl(t.quiz.poolSize, { n: poolSize })}
+              {poolSize > 0 && poolSize < QUIZ_SIZE && (
+                <span className="text-amber-400">
+                  　{tpl(t.quiz.poolShort, { n: poolSize })}
+                </span>
+              )}
+            </p>
           </div>
         )}
         <p className="mb-6 max-w-xs text-sm text-slate-400">

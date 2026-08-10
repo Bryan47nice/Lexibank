@@ -2,7 +2,7 @@
  * 版號與 Changelog 的單一事實來源（Single Source of Truth）。
  * 修改版本時請遵循 .claude/rules/versioning.md 的四步驟。
  */
-export const APP_VERSION = '0.8.3'
+export const APP_VERSION = '0.8.4'
 
 export interface ChangelogEntry {
   version: string
@@ -12,6 +12,14 @@ export interface ChangelogEntry {
 
 /** 最新版本排最前面 */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '0.8.4',
+    date: '2026-08-10',
+    changes: [
+      '修正模擬考只出 8 題的問題：模擬考不再跟著刷題的範圍走，一律從整個語言題庫出滿 50 題',
+      '刷題開始畫面標出目前範圍有幾個項目；不足 10 題時直接提醒這輪會出幾題',
+    ],
+  },
   {
     version: '0.8.3',
     date: '2026-08-10',

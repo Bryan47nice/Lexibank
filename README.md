@@ -38,6 +38,7 @@ npm run build    # 型別檢查 + 產出 dist/
 
 版號遵循 [Semantic Versioning](https://semver.org/lang/zh-TW/)，規範見 [.claude/rules/versioning.md](.claude/rules/versioning.md)，完整紀錄見 [CHANGELOG.md](CHANGELOG.md)。App 內「設定 → 版本」也可查看更新紀錄。
 
+- **v0.8.4**（2026-08-10）— 修正模擬考只出 8 題；刷題顯示目前範圍的項目數
 - **v0.8.3**（2026-08-10）— 日文刷題選項標假名；刷題可獨立選範圍（綜合／單字／文法 × N5／N4），與單字卡互不影響
 - **v0.8.2**（2026-08-09）— 錯題本日英分開：分頁篩選、分語言重測與清除
 - **v0.8.1**（2026-07-26）— 修正模擬考試／學習統計沒有入口的問題；設定音效開關滑塊定位修正

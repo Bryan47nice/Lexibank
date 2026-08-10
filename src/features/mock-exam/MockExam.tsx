@@ -14,7 +14,6 @@ type Phase = 'start' | 'playing' | 'done'
 export default function MockExam() {
   const navigate = useNavigate()
   const lang = useUiStore((s) => s.lang)
-  const jaFilter = useUiStore((s) => s.jaQuizFilter) // 模擬考從刷題進入，跟著刷題的範圍走
   const soundEnabled = useUiStore((s) => s.settings.soundEnabled !== false)
 
   const [phase, setPhase] = useState<Phase>('start')
@@ -48,7 +47,9 @@ export default function MockExam() {
   }, [index, phase, current, allowTts, ttsLang])
 
   function begin() {
-    const qs = buildQuiz(lang, jaFilter, MOCK_EXAM_SIZE, { tts: allowTts })
+    // 模擬考不吃刷題的範圍篩選：真實考試不會只考 N5 文法，一律從整個語言題庫出題。
+    // （文法×N5 只有 8 個項目，跟著篩選走會變成「50 題模擬考」只出 8 題）
+    const qs = buildQuiz(lang, undefined, MOCK_EXAM_SIZE, { tts: allowTts })
     if (qs.length === 0) {
       setPhase('start')
       return
