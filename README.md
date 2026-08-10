@@ -2,14 +2,14 @@
 
 > **⚠️ 11 月起凍結新功能，只修 bug，全力備考。**（JLPT N4：2026-12-06）
 
-DualPass 是一個雙語備考 PWA：同時衝刺 **多益金色證書（860+）** 與 **日檢 N4**。核心是「每天打開就知道要做什麼」——雙語儀表板、考試倒數、每日任務打卡、FSRS 間隔重複單字卡，以及 AI 生成的擬真練習題。
+DualPass 是一個雙語備考 PWA：同時衝刺 **多益金色證書（860+）** 與 **日檢 N4**。核心是「每天打開就知道要做什麼」——雙語儀表板、考試倒數、每日任務打卡、FSRS 間隔重複單字卡，以及從語料自動出題的刷題與模擬考。
 
 ## 系統架構
 
 * **前端**：React + TypeScript + Vite + Tailwind CSS v4，PWA（vite-plugin-pwa，可安裝、離線可用）
 * **狀態**：zustand（localStorage 持久化）；SRS 演算法用 [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)
 * **雲端**：Firebase Auth（Google 登入）+ Firestore（離線持久化 + 跨裝置同步）；未設定時自動降級為純本機模式
-* **AI**：Google Gemini（經 Vercel serverless proxy，API key 不進前端）
+* **出題**：從種子語料自動生成選擇題（`src/lib/quiz.ts`），零 API key、零費用、離線可用、答案永遠正確
 * **部署**：Vercel（Hobby 免費層，已接 GitHub 整合，push 到 `main` 自動部署 production）
 
 ## 開發
@@ -22,17 +22,17 @@ npm run build    # 型別檢查 + 產出 dist/
 
 ## 前置設定（雲端功能）
 
-沒有以下設定 app 也能跑（本機模式），設定後才有雲端同步與 AI 出題：
+沒有以下設定 app 也能跑（本機模式），設定後才有雲端同步；刷題與模擬考不需要任何設定：
 
 1. **Firebase**（Spark 免費層）：建立專案 → 開啟 Google 登入與 Firestore → 把 Web App config 填入 `.env`（參考 `.env.example` 的 `VITE_FIREBASE_*`）
-2. **Vercel**：已接 GitHub 整合，push 到 `main` 即自動部署 production（約 1 分鐘）；不需要也不建議再跑 `vercel --prod`。`GEMINI_API_KEY` 設在 Vercel 環境變數
+2. **Vercel**：已接 GitHub 整合，push 到 `main` 即自動部署 production（約 1 分鐘）；不需要也不建議再跑 `vercel --prod`
 3. **Firestore Security Rules**：鎖定單一使用者 email（見開發計畫）
 
 ## 內容授權
 
 * N4/N5 詞表參考 Jonathan Waller JLPT Resources（tanos.co.uk，CC-BY）
 * 日文釋義參考 JMdict（EDRDG，CC-BY-SA 4.0）
-* 所有練習題目皆由 AI 原創生成，**不使用任何 ETS / JLPT 官方真題**
+* 種子語料由 AI 原創生成，題目再由 app 從語料自動組出，**不使用任何 ETS / JLPT 官方真題**
 
 ## 版本
 
