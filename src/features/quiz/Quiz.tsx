@@ -27,6 +27,8 @@ function captionFor(mode: QuizMode): string {
       return t.quiz.pickWord
     case 'cloze':
       return t.quiz.pickCloze
+    case 'grammarCloze':
+      return t.quiz.pickGrammar
     case 'listenMeaning':
       return t.quiz.pickMeaningListen
     case 'listenWord':
@@ -299,7 +301,7 @@ export default function Quiz() {
               <span
                 lang={current.promptIsJa ? 'ja' : 'en'}
                 className={`font-bold ${
-                  current.mode === 'cloze'
+                  current.mode === 'cloze' || current.mode === 'grammarCloze'
                     ? 'text-xl leading-relaxed'
                     : current.prompt.length > 10
                       ? 'text-xl'
@@ -323,8 +325,19 @@ export default function Quiz() {
                 {current.promptReading}
               </div>
             )}
+            {current.promptSub && (
+              <div className="mt-2 text-sm text-slate-400">{current.promptSub}</div>
+            )}
             {answered && current.clozeTrans && (
-              <div className="mt-3 text-sm text-slate-400">{current.clozeTrans}</div>
+              // 文法克漏字揭示的是填好空格的完整日文句，英文克漏字揭示的是中文翻譯
+              <div
+                lang={current.mode === 'grammarCloze' ? 'ja' : undefined}
+                className={`mt-3 text-sm ${
+                  current.mode === 'grammarCloze' ? 'text-emerald-300' : 'text-slate-400'
+                }`}
+              >
+                {current.clozeTrans}
+              </div>
             )}
           </>
         )}

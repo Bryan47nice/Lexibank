@@ -2,7 +2,7 @@
  * 版號與 Changelog 的單一事實來源（Single Source of Truth）。
  * 修改版本時請遵循 .claude/rules/versioning.md 的四步驟。
  */
-export const APP_VERSION = '0.8.4'
+export const APP_VERSION = '0.9.0'
 
 export interface ChangelogEntry {
   version: string
@@ -12,6 +12,15 @@ export interface ChangelogEntry {
 
 /** 最新版本排最前面 */
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '0.9.0',
+    date: '2026-08-10',
+    changes: [
+      '日文文法新題型「選出填入空格的文法」：句子挖空，選該用哪個句型補上，並附中文翻譯讓答案唯一（85 條句型可出）',
+      '文法也會出「看意思選句型」，不再只有「看句型選意思」一種問法',
+      '「A vs B」對比卡不再拿來出題（當題目不成立、當誘答等於送分），仍保留在單字卡與詳解裡',
+    ],
+  },
   {
     version: '0.8.4',
     date: '2026-08-10',

@@ -7,7 +7,8 @@
   "example": "まどが あいて います。",
   "exampleTrans": "窗戶是開著的。",
   "category": "狀態",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て います"
  },
  {
   "id": "n4g:てある",
@@ -17,7 +18,8 @@
   "example": "かいぎの まえに、しりょうが つくえに おいて あります。",
   "exampleTrans": "會議之前，資料已經放在桌上了。",
   "category": "狀態",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て あります"
  },
  {
   "id": "n4g:てみる",
@@ -27,7 +29,8 @@
   "example": "この あたらしい パンを ひとつ たべて みます。",
   "exampleTrans": "我要吃一個這種新的麵包試試看。",
   "category": "嘗試",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て みます"
  },
  {
   "id": "n4g:ていく",
@@ -37,7 +40,8 @@
   "example": "これから にほんごの べんきょうを つづけて いきます。",
   "exampleTrans": "接下來我會持續學習日文下去。",
   "category": "變化",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て いきます"
  },
  {
   "id": "n4g:てくる",
@@ -47,7 +51,8 @@
   "example": "さいきん、あさは すこし さむく なって きました。",
   "exampleTrans": "最近早上變得有點冷了。",
   "category": "變化",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て きました"
  },
  {
   "id": "n4g:てあげる",
@@ -57,7 +62,8 @@
   "example": "おとうとに じてんしゃの のりかたを おしえて あげました。",
   "exampleTrans": "我教了弟弟騎腳踏車的方法。",
   "category": "授受",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て あげました"
  },
  {
   "id": "n4g:てくれる",
@@ -67,7 +73,8 @@
   "example": "ともだちが えきまで むかえに きて くれました。",
   "exampleTrans": "朋友來車站接我了。",
   "category": "授受",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て くれました"
  },
  {
   "id": "n4g:てもらう",
@@ -77,7 +84,8 @@
   "example": "せんぱいに レポートを チェックして もらいました。",
   "exampleTrans": "我請前輩幫我檢查了報告。",
   "category": "授受",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て もらいました"
  },
  {
   "id": "n4g:たほうがいい",
@@ -87,7 +95,8 @@
   "example": "ねつが あるなら、はやく びょういんへ 行った ほうが いいですよ。",
   "exampleTrans": "如果發燒的話，早點去醫院比較好喔。",
   "category": "建議",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "た ほうが いいです"
  },
  {
   "id": "n4g:ないほうがいい",
@@ -97,7 +106,8 @@
   "example": "よるは コーヒーを のまない ほうが いいですよ。",
   "exampleTrans": "晚上不要喝咖啡比較好喔。",
   "category": "建議",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ない ほうが いいです"
  },
  {
   "id": "n4g:たところだ",
@@ -107,7 +117,8 @@
   "example": "いま ばんごはんを たべた ところです。",
   "exampleTrans": "我現在剛吃完晚餐。",
   "category": "時點",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "た ところです"
  },
  {
   "id": "n4g:たばかりだ",
@@ -117,7 +128,8 @@
   "example": "せんげつ この まちに ひっこして きた ばかりです。",
   "exampleTrans": "我上個月才剛搬來這個城市。",
   "category": "時點",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "た ばかりです"
  },
  {
   "id": "n4g:ているところだ",
@@ -127,7 +139,8 @@
   "example": "いま しゅくだいを やって いる ところですから、あとで でんわします。",
   "exampleTrans": "我現在正在寫作業，等一下再打電話。",
   "category": "時點",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て いる ところです"
  },
  {
   "id": "n4g:るところだ",
@@ -137,7 +150,8 @@
   "example": "ちょうど いまから でかける ところです。",
   "exampleTrans": "我正好現在要出門。",
   "category": "時點",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "る ところです"
  },
  {
   "id": "n4g:受身形",
@@ -147,7 +161,8 @@
   "example": "でんしゃの 中で、となりの 人に 足を ふまれました。",
   "exampleTrans": "在電車裡被旁邊的人踩到腳了。",
   "category": "動詞變化",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "れました"
  },
  {
   "id": "n4g:使役受身形",
@@ -157,7 +172,8 @@
   "example": "子どもの とき、母に まいにち ピーマンを 食べさせられました。",
   "exampleTrans": "小時候每天被媽媽逼著吃青椒。",
   "category": "動詞變化",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "させられました"
  },
  {
   "id": "n4g:命令形",
@@ -177,7 +193,8 @@
   "example": "ここで しゃしんを とるな。",
   "exampleTrans": "不准在這裡拍照。",
   "category": "動詞變化",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "な"
  },
  {
   "id": "n4g:意向形",
@@ -187,7 +204,8 @@
   "example": "天気が いいから、こうえんへ さんぽに 行こう。",
   "exampleTrans": "天氣很好，我們去公園散步吧。",
   "category": "意志",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "行こう"
  },
  {
   "id": "n4g:ようとおもう",
@@ -197,7 +215,8 @@
   "example": "らいねん、JLPTの N4を うけようと 思って います。",
   "exampleTrans": "我打算明年報考 JLPT N4。",
   "category": "意志",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ようと 思って います"
  },
  {
   "id": "n4g:予定だ",
@@ -207,7 +226,8 @@
   "example": "らいしゅうの 土曜日に ともだちと うみへ 行く 予定です。",
   "exampleTrans": "我預定下週六和朋友去海邊。",
   "category": "意志",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "予定です"
  },
  {
   "id": "n4g:たらどうですか",
@@ -217,7 +237,8 @@
   "example": "つかれて いるなら、きょうは はやく やすんだら どうですか。",
   "exampleTrans": "如果累了的話，今天早點休息如何呢？",
   "category": "建議",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "だら どうですか"
  },
  {
   "id": "n4g:なくてもいい",
@@ -227,7 +248,8 @@
   "example": "あしたは 休みですから、はやく おきなくても いいです。",
   "exampleTrans": "明天放假，所以不用早起也可以。",
   "category": "許可",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "なくても いいです"
  },
  {
   "id": "n4g:なければいけない",
@@ -237,7 +259,8 @@
   "example": "あしたまでに この しゅくだいを 出さなければ いけません。",
   "exampleTrans": "必須在明天之前交出這份作業。",
   "category": "義務",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "なければ いけません"
  },
  {
   "id": "n4g:ずに",
@@ -247,7 +270,8 @@
   "example": "けさは あさごはんを 食べずに、いえを 出ました。",
   "exampleTrans": "今天早上沒吃早餐就出門了。",
   "category": "狀態",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ずに"
  },
  {
   "id": "n4g:たら",
@@ -257,7 +281,8 @@
   "example": "雨が 降ったら、出かけるのを やめます。",
   "exampleTrans": "如果下雨的話，就不出門了。",
   "category": "條件",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "たら"
  },
  {
   "id": "n4g:と條件",
@@ -267,7 +292,8 @@
   "example": "この ボタンを 押すと、ドアが 開きます。",
   "exampleTrans": "一按這個按鈕，門就會打開。",
   "category": "條件",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "と"
  },
  {
   "id": "n4g:なら",
@@ -277,7 +303,8 @@
   "example": "京都へ 行くなら、秋が いちばん いいですよ。",
   "exampleTrans": "如果要去京都的話，秋天最好喔。",
   "category": "條件",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "なら"
  },
  {
   "id": "n4g:ても",
@@ -287,7 +314,8 @@
   "example": "何回 読んでも、この 文法が わかりません。",
   "exampleTrans": "不管讀幾次，都不懂這個文法。",
   "category": "逆接",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "でも"
  },
  {
   "id": "n4g:のに",
@@ -297,7 +325,8 @@
   "example": "薬を 飲んだのに、熱が 下がりません。",
   "exampleTrans": "明明吃了藥，燒卻沒有退。",
   "category": "逆接",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "のに"
  },
  {
   "id": "n4g:ので",
@@ -307,7 +336,8 @@
   "example": "用事が あるので、先に 帰ります。",
   "exampleTrans": "因為有事，所以先回去了。",
   "category": "理由",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ので"
  },
  {
   "id": "n4g:し",
@@ -327,7 +357,8 @@
   "example": "天気予報に よると、明日は 雪が 降るそうです。",
   "exampleTrans": "根據天氣預報，聽說明天會下雪。",
   "category": "傳聞",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "そうです"
  },
  {
   "id": "n4g:ようだ",
@@ -337,7 +368,8 @@
   "example": "電気が 消えて いますから、部屋に だれも いないようです。",
   "exampleTrans": "因為燈關著，房間裡好像沒有人。",
   "category": "推測",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ようです"
  },
  {
   "id": "n4g:みたいだ",
@@ -347,7 +379,8 @@
   "example": "田中さんは 甘い ものが 好きみたいです。",
   "exampleTrans": "田中先生好像很喜歡甜食。",
   "category": "推測",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "みたいです"
  },
  {
   "id": "n4g:らしい",
@@ -357,7 +390,8 @@
   "example": "駅前に 新しい カフェが できるらしいです。",
   "exampleTrans": "聽說車站前好像要開一家新咖啡店。",
   "category": "推測",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "らしいです"
  },
  {
   "id": "n4g:でしょう",
@@ -367,7 +401,8 @@
   "example": "午後から 天気は よく なるでしょう。",
   "exampleTrans": "下午開始天氣大概會變好吧。",
   "category": "推測",
-  "level": "N5"
+  "level": "N5",
+  "clozeTarget": "でしょう"
  },
  {
   "id": "n4g:はずだ",
@@ -377,7 +412,8 @@
   "example": "昨日 送りましたから、今日 届くはずです。",
   "exampleTrans": "因為昨天寄出了，今天照理說應該會送到。",
   "category": "推測",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "はずです"
  },
  {
   "id": "n4g:はずがない",
@@ -387,7 +423,8 @@
   "example": "まじめな 彼が うそを つくはずが ありません。",
   "exampleTrans": "認真的他不可能說謊。",
   "category": "推測",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "はずが ありません"
  },
  {
   "id": "n4g:疑問詞か",
@@ -397,7 +434,8 @@
   "example": "会議が 何時に 始まるか、教えて ください。",
   "exampleTrans": "請告訴我會議幾點開始。",
   "category": "引用",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "か"
  },
  {
   "id": "n4g:かどうか",
@@ -407,7 +445,8 @@
   "example": "パーティーに 行けるかどうか、まだ わかりません。",
   "exampleTrans": "能不能去派對，我還不知道。",
   "category": "引用",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "かどうか"
  },
  {
   "id": "n4g:と言っていた",
@@ -417,7 +456,8 @@
   "example": "山田さんは 来週 国へ 帰ると 言って いました。",
   "exampleTrans": "山田先生說他下週要回國。",
   "category": "引用",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "と 言って いました"
  },
  {
   "id": "n4g:と伝えていただけませんか",
@@ -427,7 +467,8 @@
   "example": "すみませんが、部長に 少し 遅れると 伝えて いただけませんか。",
   "exampleTrans": "不好意思，能不能請您轉告部長我會稍微遲到？",
   "category": "引用",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "と 伝えて いただけませんか"
  },
  {
   "id": "n4g:とき",
@@ -437,7 +478,8 @@
   "example": "国へ 帰るとき、空港で おみやげを 買いました。",
   "exampleTrans": "回國的時候，在機場買了伴手禮。",
   "category": "時間",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "とき"
  },
  {
   "id": "n4g:あいだに",
@@ -447,7 +489,8 @@
   "example": "子どもが 寝て いる あいだに、そうじを しました。",
   "exampleTrans": "趁孩子睡覺的時候打掃了。",
   "category": "時間",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "あいだに"
  },
  {
   "id": "n4g:まえに",
@@ -457,7 +500,8 @@
   "example": "寝る まえに、歯を みがきます。",
   "exampleTrans": "睡覺之前會刷牙。",
   "category": "時間",
-  "level": "N5"
+  "level": "N5",
+  "clozeTarget": "まえに"
  },
  {
   "id": "n4g:あとで",
@@ -467,7 +511,8 @@
   "example": "仕事が 終わった あとで、映画を 見に 行きませんか。",
   "exampleTrans": "工作結束之後，要不要去看電影？",
   "category": "時間",
-  "level": "N5"
+  "level": "N5",
+  "clozeTarget": "あとで"
  },
  {
   "id": "n4g:までに",
@@ -477,7 +522,8 @@
   "example": "金曜日までに レポートを 出して ください。",
   "exampleTrans": "請在星期五之前交出報告。",
   "category": "時間",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "までに"
  },
  {
   "id": "n4g:しかない",
@@ -487,7 +533,8 @@
   "example": "財布の 中に 百円しか ありません。",
   "exampleTrans": "錢包裡只有一百日圓。",
   "category": "限定",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "しか ありません"
  },
  {
   "id": "n4g:だけ",
@@ -497,7 +544,8 @@
   "example": "朝は 時間が ないので、コーヒーだけ 飲みます。",
   "exampleTrans": "早上因為沒時間，只喝咖啡。",
   "category": "限定",
-  "level": "N5"
+  "level": "N5",
+  "clozeTarget": "だけ"
  },
  {
   "id": "n4g:すぎる",
@@ -507,7 +555,8 @@
   "example": "ゆうべ ケーキを 食べすぎて、おなかが いたいです。",
   "exampleTrans": "昨晚蛋糕吃太多，肚子好痛。",
   "category": "程度",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "すぎて"
  },
  {
   "id": "n4g:やすい",
@@ -517,7 +566,8 @@
   "example": "この ペンは 軽くて、とても 書きやすいです。",
   "exampleTrans": "這支筆很輕，非常好寫。",
   "category": "難易",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "やすいです"
  },
  {
   "id": "n4g:にくい",
@@ -527,7 +577,8 @@
   "example": "この 薬は 大きくて、飲みにくいです。",
   "exampleTrans": "這個藥很大顆，很難吞。",
   "category": "難易",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "にくいです"
  },
  {
   "id": "n4g:〜かた",
@@ -537,7 +588,8 @@
   "example": "すみません、この 漢字の 読み方を 教えて ください。",
   "exampleTrans": "不好意思，請告訴我這個漢字的唸法。",
   "category": "修飾",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "方"
  },
  {
   "id": "n4g:なさい",
@@ -547,7 +599,8 @@
   "example": "もう 九時ですよ。早く 寝なさい。",
   "exampleTrans": "已經九點了喔，快點去睡覺。",
   "category": "請求",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "なさい"
  },
  {
   "id": "n4g:お〜になる",
@@ -557,7 +610,8 @@
   "example": "社長は もう お帰りに なりました。",
   "exampleTrans": "社長已經回去了。",
   "category": "敬語",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "お帰りに なりました"
  },
  {
   "id": "n4g:お〜する",
@@ -567,7 +621,8 @@
   "example": "重そうですね。お荷物を お持ちしましょうか。",
   "exampleTrans": "看起來很重呢，我幫您拿行李吧？",
   "category": "敬語",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "お持ちしましょうか"
  },
  {
   "id": "n4g:でございます",
@@ -577,7 +632,8 @@
   "example": "こちらが 会議室で ございます。どうぞ お入り ください。",
   "exampleTrans": "這裡是會議室，請進。",
   "category": "敬語",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "で ございます"
  },
  {
   "id": "n4g:ていらっしゃる",
@@ -587,7 +643,8 @@
   "example": "先生は 今 電話で 話して いらっしゃいます。",
   "exampleTrans": "老師現在正在講電話。",
   "category": "敬語",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て いらっしゃいます"
  },
  {
   "id": "n4g:ていただけませんか",
@@ -597,7 +654,8 @@
   "example": "すみませんが、もう少し ゆっくり 話して いただけませんか。",
   "exampleTrans": "不好意思，能否請您說得再慢一點？",
   "category": "請求",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て いただけませんか"
  },
  {
   "id": "n4g:させてください",
@@ -607,7 +665,8 @@
   "example": "体の 調子が 悪いので、今日は 早く 帰らせて ください。",
   "exampleTrans": "因為身體不舒服，今天請讓我早點回家。",
   "category": "請求",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "せて ください"
  },
  {
   "id": "n4g:まま",
@@ -617,7 +676,8 @@
   "example": "テレビを つけたまま、寝て しまいました。",
   "exampleTrans": "電視開著就睡著了。",
   "category": "修飾",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "まま"
  },
  {
   "id": "n4g:ために",
@@ -627,7 +687,8 @@
   "example": "新しい 車を 買うために、毎月 お金を ためて います。",
   "exampleTrans": "為了買新車，每個月都在存錢。",
   "category": "目的",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ために"
  },
  {
   "id": "n4g:ように（目的）",
@@ -637,7 +698,8 @@
   "example": "後ろの 人にも 聞こえるように、大きい 声で 話しました。",
   "exampleTrans": "為了讓後面的人也聽得到，我用很大的聲音說話。",
   "category": "目的",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ように"
  },
  {
   "id": "n4g:ようにする",
@@ -647,7 +709,8 @@
   "example": "健康の ために、毎日 野菜を 食べるように して います。",
   "exampleTrans": "為了健康，我盡量每天吃蔬菜。",
   "category": "目的",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ように して います"
  },
  {
   "id": "n4g:ことにする",
@@ -657,7 +720,8 @@
   "example": "来月から ジムに 通うことに しました。",
   "exampleTrans": "我決定下個月開始上健身房。",
   "category": "決定",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ことに しました"
  },
  {
   "id": "n4g:ことになる",
@@ -667,7 +731,8 @@
   "example": "来年 大阪の 支社で 働くことに なりました。",
   "exampleTrans": "（公司安排）我明年要在大阪的分公司工作。",
   "category": "決定",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ことに なりました"
  },
  {
   "id": "n4g:ことができる",
@@ -677,7 +742,8 @@
   "example": "妹は ピアノを 弾くことが できます。",
   "exampleTrans": "妹妹會彈鋼琴。",
   "category": "能力",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ことが できます"
  },
  {
   "id": "n4g:がする",
@@ -687,7 +753,8 @@
   "example": "台所から カレーの いい においが します。",
   "exampleTrans": "從廚房傳來咖哩的香味。",
   "category": "感覺",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "が します"
  },
  {
   "id": "n4g:がほしい",
@@ -697,7 +764,8 @@
   "example": "誕生日に 新しい 自転車が ほしいです。",
   "exampleTrans": "生日時我想要一台新的腳踏車。",
   "category": "願望",
-  "level": "N5"
+  "level": "N5",
+  "clozeTarget": "が ほしいです"
  },
  {
   "id": "n4g:たがっている",
@@ -707,7 +775,8 @@
   "example": "息子は 犬を 飼いたがって います。",
   "exampleTrans": "兒子一直想養狗。",
   "category": "願望",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "たがって います"
  },
  {
   "id": "n4g:数量詞も",
@@ -717,7 +786,8 @@
   "example": "昨日は レポートを 書くのに 五時間も かかりました。",
   "exampleTrans": "昨天寫報告竟然花了五個小時之久。",
   "category": "程度",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "も"
  },
  {
   "id": "n4g:ばかり",
@@ -727,7 +797,8 @@
   "example": "弟は 勉強しないで、ゲームばかり して います。",
   "exampleTrans": "弟弟不讀書，老是在打電動。",
   "category": "程度",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ばかり"
  },
  {
   "id": "n4g:名詞修飾節",
@@ -747,7 +818,8 @@
   "example": "こちらの いすに かけて、少々 お待ち ください。",
   "exampleTrans": "請坐這邊的椅子稍等一下。",
   "category": "請求",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "お待ち ください"
  },
  {
   "id": "n4g:たことがある",
@@ -757,7 +829,8 @@
   "example": "日本へ 行ったことが あります。",
   "exampleTrans": "我去過日本。",
   "category": "經驗",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "たことが あります"
  },
  {
   "id": "n4g:ようになる",
@@ -767,7 +840,8 @@
   "example": "日本語が 話せるように なりました。",
   "exampleTrans": "我變得會說日語了。",
   "category": "變化",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ように なりました"
  },
  {
   "id": "n4g:なければならない",
@@ -777,7 +851,8 @@
   "example": "明日までに レポートを 出さなければ なりません。",
   "exampleTrans": "明天之前必須交報告。",
   "category": "義務",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "なければ なりません"
  },
  {
   "id": "n4g:てもいい",
@@ -787,7 +862,8 @@
   "example": "ここで 写真を 撮っても いいですか。",
   "exampleTrans": "可以在這裡拍照嗎？",
   "category": "許可",
-  "level": "N5"
+  "level": "N5",
+  "clozeTarget": "ても いいですか"
  },
  {
   "id": "n4g:てはいけない",
@@ -797,7 +873,8 @@
   "example": "教室で ものを 食べては いけません。",
   "exampleTrans": "不可以在教室裡吃東西。",
   "category": "禁止",
-  "level": "N5"
+  "level": "N5",
+  "clozeTarget": "ては いけません"
  },
  {
   "id": "n4g:そうだ様態",
@@ -807,7 +884,8 @@
   "example": "雨が 降りそうです。",
   "exampleTrans": "看起來快要下雨了。",
   "category": "推測",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "そうです"
  },
  {
   "id": "n4g:かもしれない",
@@ -817,7 +895,8 @@
   "example": "午後は 雪に なるかもしれません。",
   "exampleTrans": "下午也許會下雪。",
   "category": "推測",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "かもしれません"
  },
  {
   "id": "n4g:つもりだ",
@@ -827,7 +906,8 @@
   "example": "夏休みに 国へ 帰るつもりです。",
   "exampleTrans": "我打算暑假回國。",
   "category": "意志",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "つもりです"
  },
  {
   "id": "n4g:ながら",
@@ -837,7 +917,8 @@
   "example": "音楽を 聞きながら、勉強します。",
   "exampleTrans": "一邊聽音樂一邊念書。",
   "category": "並行動作",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ながら"
  },
  {
   "id": "n4g:たりたりする",
@@ -857,7 +938,8 @@
   "example": "急げば、間に合いますよ。",
   "exampleTrans": "快一點的話就來得及喔。",
   "category": "條件",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "ば"
  },
  {
   "id": "n4g:られる可能",
@@ -877,7 +959,8 @@
   "example": "先生は 学生に 作文を 書かせました。",
   "exampleTrans": "老師讓學生寫了作文。",
   "category": "動詞變化",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "せました"
  },
  {
   "id": "n4g:ておく",
@@ -887,7 +970,8 @@
   "example": "会議の 前に 資料を 読んで おきます。",
   "exampleTrans": "開會前先把資料讀好。",
   "category": "準備",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "で おきます"
  },
  {
   "id": "n4g:てしまう",
@@ -897,6 +981,7 @@
   "example": "財布を 忘れて しまいました。",
   "exampleTrans": "不小心忘了帶錢包。",
   "category": "完了・遺憾",
-  "level": "N4"
+  "level": "N4",
+  "clozeTarget": "て しまいました"
  }
 ]

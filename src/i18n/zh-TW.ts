@@ -60,6 +60,7 @@ export const t = {
     pickMeaning: '選出正確的意思',
     pickWord: '選出對應的詞',
     pickCloze: '選出填入空格的字',
+    pickGrammar: '選出填入空格的文法',
     pickMeaningListen: '聽發音，選出意思',
     pickWordListen: '聽發音，選出對應的字',
     playAudio: '播放',

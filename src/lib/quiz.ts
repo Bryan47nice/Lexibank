@@ -5,9 +5,15 @@
  */
 import type { DeckId, Lang, SeedItem } from '@/types'
 import { itemsForLang, matchesJaFilter, SEED_BY_ID, type JaFilterLike } from '@/data'
-import { findWordSpan, makeCloze } from '@/lib/cloze'
+import { BLANK, findWordSpan, makeCloze } from '@/lib/cloze'
 
-export type QuizMode = 'toMeaning' | 'toWord' | 'cloze' | 'listenMeaning' | 'listenWord'
+export type QuizMode =
+  | 'toMeaning'
+  | 'toWord'
+  | 'cloze'
+  | 'grammarCloze'
+  | 'listenMeaning'
+  | 'listenWord'
 
 export interface QuizQuestion {
   itemId: string
@@ -17,11 +23,13 @@ export interface QuizQuestion {
   prompt: string
   promptReading?: string
   promptIsJa: boolean
+  /** 題幹下方的補充，作答前就顯示（文法克漏字用中文翻譯把答案鎖成唯一） */
+  promptSub?: string
   /** 題幹為音檔：渲染播放鈕、作答前隱藏文字 */
   promptIsAudio?: boolean
   /** 要朗讀的文字（預設為目標字） */
   audioText?: string
-  /** 例句翻譯，作答後揭示（克漏字用） */
+  /** 作答後揭示（英文克漏字＝例句翻譯；文法克漏字＝填好空格的完整句） */
   clozeTrans?: string
   /** 四個選項 */
   choices: string[]
@@ -101,10 +109,27 @@ function canCloze(item: SeedItem): boolean {
   )
 }
 
+/** 文法能否出克漏字：要有例句，且資料裡標了要挖哪一段 */
+function canGrammarCloze(item: SeedItem): boolean {
+  return (
+    item.deck === 'n4-grammar' &&
+    !!item.example &&
+    !!item.clozeTarget &&
+    item.example.includes(item.clozeTarget)
+  )
+}
+
 /** 依牌組與資料可用性列出候選題型與權重 */
 function candidateModes(item: SeedItem, tts: boolean): { mode: QuizMode; weight: number }[] {
-  // 文法一律「題幹→意思」
-  if (item.deck === 'n4-grammar') return [{ mode: 'toMeaning', weight: 1 }]
+  if (item.deck === 'n4-grammar') {
+    // 只考「這個句型是什麼意思」太單一，補上「看意思選句型」與「句子挖空選句型」
+    const out: { mode: QuizMode; weight: number }[] = [
+      { mode: 'toMeaning', weight: 30 },
+      { mode: 'toWord', weight: 25 },
+    ]
+    if (canGrammarCloze(item)) out.push({ mode: 'grammarCloze', weight: 45 })
+    return out
+  }
   const out: { mode: QuizMode; weight: number }[] = [
     { mode: 'toMeaning', weight: 40 },
     { mode: 'toWord', weight: 20 },
@@ -130,7 +155,9 @@ export function buildQuiz(
   count: number,
   opts: BuildQuizOptions = {},
 ): QuizQuestion[] {
-  const langItems = itemsForLang(lang)
+  // 對比卡（「A vs B」）排除在出題之外：當題目不成立，當誘答又因格式不同等於送分。
+  // 正解與誘答都從這個池子抽，所以在這裡濾掉一次就夠。
+  const langItems = itemsForLang(lang).filter((i) => !i.compareOnly)
 
   // 誘答一律從整個牌組抽（不受篩選/重測範圍影響，也修掉小 pool 出不了題的問題）
   const deckItems = new Map<DeckId, SeedItem[]>()
@@ -165,6 +192,9 @@ export function buildQuiz(
     switch (mode) {
       case 'cloze':
         q = makeClozeQ(target, deckArr) ?? makeToMeaning(target, deckArr, lang)
+        break
+      case 'grammarCloze':
+        q = makeGrammarClozeQ(target, deckArr) ?? makeToMeaning(target, deckArr, lang)
         break
       case 'listenMeaning':
         q = makeListenQ(target, deckArr, lang, 'listenMeaning')
@@ -240,6 +270,30 @@ function makeClozeQ(target: SeedItem, deckArr: SeedItem[]): QuizQuestion | null 
     clozeTrans: target.exampleTrans,
     ...built,
     choicesAreJa: false,
+    explanation: (target as any).explanation,
+    similar: (target as any).similar,
+  }
+}
+
+/**
+ * 文法克漏字：把例句裡的句型挖掉，選出該用哪個文法補上。
+ * 中文翻譯在作答前就給——否則隨機抽到的誘答也可能文法上接得通，答案會不唯一。
+ */
+function makeGrammarClozeQ(target: SeedItem, deckArr: SeedItem[]): QuizQuestion | null {
+  if (!target.example || !target.clozeTarget) return null
+  const built = buildWordChoices(target, deckArr, false) // 文法沒有假名讀音
+  if (!built) return null
+  return {
+    itemId: target.id,
+    deck: target.deck,
+    mode: 'grammarCloze',
+    prompt: target.example.replace(target.clozeTarget, BLANK),
+    promptIsJa: true,
+    promptSub: target.exampleTrans,
+    audioText: target.example, // 作答後唸的是填好的完整句
+    clozeTrans: target.example,
+    ...built,
+    choicesAreJa: true,
     explanation: (target as any).explanation,
     similar: (target as any).similar,
   }

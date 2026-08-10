@@ -1,112 +1,117 @@
 [
-  {
-    "id": "similar:te-iru-vs-te-iru-chu",
-    "deck": "n4-grammar",
-    "front": "〜ている vs 〜ている中",
-    "level": "N4",
-    "meaning": "進行狀態 vs 進行過程中",
-    "example": "会議をしています。 vs 会議をしている中に割り込まれた。",
-    "exampleTrans": "他在開會。 vs 他在開會的過程中被打斷。",
-    "explanation": "〜ている：表達「進行中的狀態」或「完成後的狀態」；〜ている中：強調「正在進行的過程中」，暗示還未完成，常用於「～中に」表示「在…期間」",
-    "similar": [
-      {
-        "word": "〜ている",
-        "meaning": "正在…",
-        "difference": "單純表達進行或結果狀態，無特定時間段的強調"
-      },
-      {
-        "word": "〜ている中に",
-        "meaning": "在…進行中",
-        "difference": "強調「正在進行的過程中」，用於表示「在…期間發生了…」的情況"
-      }
-    ]
-  },
-  {
-    "id": "similar:bakari-vs-ta-bakari",
-    "deck": "n4-grammar",
-    "front": "〜ばかり vs 〜たばかり",
-    "level": "N4",
-    "meaning": "剛剛 vs 剛完成",
-    "example": "来たばかりです。 vs 昨日来たばかりです。",
-    "exampleTrans": "他剛來。 vs 他昨天才來。",
-    "explanation": "〜ばかり（時間）：過去某時間點到現在的最近；〜たばかり：剛完成某動作，通常帶有時間副詞",
-    "similar": [
-      {
-        "word": "〜ばかり",
-        "meaning": "最近…",
-        "difference": "泛指最近發生的事，時間範圍較寬泛"
-      },
-      {
-        "word": "〜たばかり",
-        "meaning": "剛剛…",
-        "difference": "特指剛完成的動作，時間更近，更具體"
-      }
-    ]
-  },
-  {
-    "id": "similar:nai-vs-inai",
-    "deck": "n4-grammar",
-    "front": "ない vs いない",
-    "level": "N4",
-    "meaning": "否定 vs 不存在",
-    "example": "来ない。 vs 誰もいない。",
-    "exampleTrans": "不來。 vs 沒有人。",
-    "explanation": "ない：動詞的否定形；いない：「いる」的否定形，表示「不存在」或「沒有」",
-    "similar": [
-      {
-        "word": "ない",
-        "meaning": "不…",
-        "difference": "動詞或形容詞的否定"
-      },
-      {
-        "word": "いない",
-        "meaning": "沒有…",
-        "difference": "表示「人或物不存在」"
-      }
-    ]
-  },
-  {
-    "id": "similar:nara-vs-dattara",
-    "deck": "n4-grammar",
-    "front": "〜なら vs 〜だったら",
-    "level": "N4",
-    "meaning": "如果 vs 如果（過去式）",
-    "example": "雨なら、行きません。 vs 雨だったら、行きません。",
-    "exampleTrans": "如果下雨，就不去。 vs 如果是下雨（過去假設），就不去。",
-    "explanation": "〜なら：現在或將來的假設；〜だったら：過去的假設或「如果…會怎樣」的更柔和表達",
-    "similar": [
-      {
-        "word": "〜なら",
-        "meaning": "如果…",
-        "difference": "現在或未來的條件"
-      },
-      {
-        "word": "〜だったら",
-        "meaning": "如果…（假設）",
-        "difference": "過去的假設或較不確定的條件"
-      }
-    ]
-  },
-  {
-    "id": "similar:mae-vs-mae-ni",
-    "deck": "n4-grammar",
-    "front": "〜前に vs 〜前",
-    "level": "N4",
-    "meaning": "…之前（完成） vs …之前（持續）",
-    "example": "寝る前に歯を磨きます。 vs 寝る前、テレビを見てました。",
-    "exampleTrans": "睡前刷牙。 vs 睡前，他一直在看電視。",
-    "explanation": "〜前に：完成某動作後的時間點；〜前：表示某個時間段的開始或持續中的狀態",
-    "similar": [
-      {
-        "word": "〜前に",
-        "meaning": "…之前（點）",
-        "difference": "在某動作完成之前進行另一動作"
-      },
-      {
-        "word": "〜前",
-        "meaning": "…之前（段）",
-        "difference": "表示時間段或持續的狀態"
-      }
-    ]
-  }
+ {
+  "id": "similar:te-iru-vs-te-iru-chu",
+  "deck": "n4-grammar",
+  "front": "〜ている vs 〜ている中",
+  "level": "N4",
+  "meaning": "進行狀態 vs 進行過程中",
+  "example": "会議をしています。 vs 会議をしている中に割り込まれた。",
+  "exampleTrans": "他在開會。 vs 他在開會的過程中被打斷。",
+  "explanation": "〜ている：表達「進行中的狀態」或「完成後的狀態」；〜ている中：強調「正在進行的過程中」，暗示還未完成，常用於「～中に」表示「在…期間」",
+  "similar": [
+   {
+    "word": "〜ている",
+    "meaning": "正在…",
+    "difference": "單純表達進行或結果狀態，無特定時間段的強調"
+   },
+   {
+    "word": "〜ている中に",
+    "meaning": "在…進行中",
+    "difference": "強調「正在進行的過程中」，用於表示「在…期間發生了…」的情況"
+   }
+  ],
+  "compareOnly": true
+ },
+ {
+  "id": "similar:bakari-vs-ta-bakari",
+  "deck": "n4-grammar",
+  "front": "〜ばかり vs 〜たばかり",
+  "level": "N4",
+  "meaning": "剛剛 vs 剛完成",
+  "example": "来たばかりです。 vs 昨日来たばかりです。",
+  "exampleTrans": "他剛來。 vs 他昨天才來。",
+  "explanation": "〜ばかり（時間）：過去某時間點到現在的最近；〜たばかり：剛完成某動作，通常帶有時間副詞",
+  "similar": [
+   {
+    "word": "〜ばかり",
+    "meaning": "最近…",
+    "difference": "泛指最近發生的事，時間範圍較寬泛"
+   },
+   {
+    "word": "〜たばかり",
+    "meaning": "剛剛…",
+    "difference": "特指剛完成的動作，時間更近，更具體"
+   }
+  ],
+  "compareOnly": true
+ },
+ {
+  "id": "similar:nai-vs-inai",
+  "deck": "n4-grammar",
+  "front": "ない vs いない",
+  "level": "N4",
+  "meaning": "否定 vs 不存在",
+  "example": "来ない。 vs 誰もいない。",
+  "exampleTrans": "不來。 vs 沒有人。",
+  "explanation": "ない：動詞的否定形；いない：「いる」的否定形，表示「不存在」或「沒有」",
+  "similar": [
+   {
+    "word": "ない",
+    "meaning": "不…",
+    "difference": "動詞或形容詞的否定"
+   },
+   {
+    "word": "いない",
+    "meaning": "沒有…",
+    "difference": "表示「人或物不存在」"
+   }
+  ],
+  "compareOnly": true
+ },
+ {
+  "id": "similar:nara-vs-dattara",
+  "deck": "n4-grammar",
+  "front": "〜なら vs 〜だったら",
+  "level": "N4",
+  "meaning": "如果 vs 如果（過去式）",
+  "example": "雨なら、行きません。 vs 雨だったら、行きません。",
+  "exampleTrans": "如果下雨，就不去。 vs 如果是下雨（過去假設），就不去。",
+  "explanation": "〜なら：現在或將來的假設；〜だったら：過去的假設或「如果…會怎樣」的更柔和表達",
+  "similar": [
+   {
+    "word": "〜なら",
+    "meaning": "如果…",
+    "difference": "現在或未來的條件"
+   },
+   {
+    "word": "〜だったら",
+    "meaning": "如果…（假設）",
+    "difference": "過去的假設或較不確定的條件"
+   }
+  ],
+  "compareOnly": true
+ },
+ {
+  "id": "similar:mae-vs-mae-ni",
+  "deck": "n4-grammar",
+  "front": "〜前に vs 〜前",
+  "level": "N4",
+  "meaning": "…之前（完成） vs …之前（持續）",
+  "example": "寝る前に歯を磨きます。 vs 寝る前、テレビを見てました。",
+  "exampleTrans": "睡前刷牙。 vs 睡前，他一直在看電視。",
+  "explanation": "〜前に：完成某動作後的時間點；〜前：表示某個時間段的開始或持續中的狀態",
+  "similar": [
+   {
+    "word": "〜前に",
+    "meaning": "…之前（點）",
+    "difference": "在某動作完成之前進行另一動作"
+   },
+   {
+    "word": "〜前",
+    "meaning": "…之前（段）",
+    "difference": "表示時間段或持續的狀態"
+   }
+  ],
+  "compareOnly": true
+ }
 ]

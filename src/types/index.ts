@@ -23,6 +23,8 @@ export interface SeedItem {
   meaning: string      // zh-TW 釋義
   example?: string     // 例句
   exampleTrans?: string // 例句翻譯
+  clozeTarget?: string // 例句中要挖空的那一段（日文文法用；日文沒詞界，位置直接記在資料裡）
+  compareOnly?: boolean // 對比卡（front 形如「A vs B」）：只用於複習與詳解，不進出題池
   category?: string    // 商業情境 / 文法主題分類
   level?: JlptLevel    // 日文牌組的 JLPT 等級（N4/N5）
 }
